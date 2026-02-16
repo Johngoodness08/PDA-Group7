@@ -61,9 +61,13 @@ export default function UploadScreen() {
         setSelectedImage(result.assets[0].uri);
       }
     } catch (error: any) {
-      console.error("Image picker error:", error);
-      Alert.alert("Error", "Failed to pick image. Please try again.");
-    }
+      console.error("Analysis Error:", error);
+      // 👇 CHANGE THIS PART TO SEE THE REAL ERROR
+      Alert.alert(
+        "Connection Failed",
+        `Error Details: ${error.message}\n\n1. Check Laptop IP.\n2. Check Firewall.\n3. Check Wi-Fi.`
+      );
+    } finally {
   };
 
   const handleAnalyze = () => {

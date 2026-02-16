@@ -120,7 +120,7 @@ export default function UploadScreen() {
           // Buttons for "Analyze" State
           <>
             <TouchableOpacity style={styles.primaryBtn} onPress={handleAnalyze}>
-              <Text style={styles.primaryText}>Analyze Now</Text>
+              <Text style={styles.primaryText}>I AM UPDATED</Text>
             </TouchableOpacity>
 
             <TouchableOpacity

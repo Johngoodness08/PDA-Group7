@@ -61,8 +61,15 @@ export default function UploadScreen() {
         setSelectedImage(result.assets[0].uri);
       }
     } catch (error: any) {
-      console.error("Image picker error:", error);
-      Alert.alert("Error", "Failed to pick image. Please try again.");
+      console.error("Detailed Error:", error);
+      
+      // 👇 THIS WILL SHOW YOU THE REAL REASON
+      Alert.alert(
+        "Connection Failed",
+        `Details: ${error.message}\n\nCheck if your laptop server is running and if the IP is correct.`
+      );
+    } finally {
+      setIsAnalyzing(false);
     }
   };
 
